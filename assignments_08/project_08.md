@@ -2,7 +2,7 @@
 
 ## Part A: Supabase Setup
 
-<!-- TODO: confirm both tables exist in the Table Editor, then write one sentence here. -->
+My Supabase project is set up and both tables, weather_raw and weather_enriched, are created. One issue: after running the SQL, my key got "permission denied" on both tables, so I ran `GRANT SELECT, INSERT, UPDATE, DELETE ON public.weather_raw, public.weather_enriched TO anon;` to give it access.
 
 ## Part B: Cloud Cost Analysis
 
