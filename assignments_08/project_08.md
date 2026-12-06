@@ -21,4 +21,4 @@ Nothing surprised me, since with the cloud you are paying for usage.
 
 ## Video
 
-<!-- TODO: paste video link -->
+https://www.youtube.com/watch?v=m9El9f1CjV8
