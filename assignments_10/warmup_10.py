@@ -73,7 +73,7 @@ SYSTEM_PROMPT_TWO_SENTENCES = (
 # second sentence is not cut off.
 
 # Prompt Q2
-def call_with_retry(client, messages, max_retries=5):
+def call_with_retry(client, messages, max_retries=3):
     """Call the chat API, retrying on any exception. Returns None if every attempt fails.
    
      max_retries is the total number of attempts, so the default makes up to 3 calls 
