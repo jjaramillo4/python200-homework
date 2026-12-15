@@ -2,6 +2,7 @@
 # Week 11 Warmup
 # ============================================================
 from prefect import task 
+from prefect.logging import get_run_logger
 
 # ============================================================
 # Prefect Orchestration
@@ -52,9 +53,20 @@ def call_api():
 # Task stub: decorator, function signature, and one log line using
 # get_run_logger() that logs an INFO message with how many enrichment records
 # were upserted. Takes enrichment_records (a list) as its argument.
-
+@task
+def load_enriched(enrichment_records: list) -> None:
+    logger = get_run_logger()
+    logger.info(f"Upserted {len(enrichment_records)} enrichment records")
 
 # --- Production Question 4 (comment) ---
 # How does the incremental processing check in transform contribute to
 # idempotency? If you removed it and ran ML + LLM on all 365 records every
 # time, what are the practical consequences (cost, time, data correctness)?
+# The check looks up which dates are already in weather_enriched and skips them,
+# so a re-run only processes new dates. After a crash, it picks up where it left
+# off, and re-running gives the same result.
+# Without it:
+# - Cost: 365 LLM calls every run, paying again for work already done.
+# - Time: minutes of LLM calls instead of seconds when nothing is new.
+# - Correctness: the LLM words things differently each time, so good summaries
+#   get overwritten, and an API failure could replace them with the fallback string.
